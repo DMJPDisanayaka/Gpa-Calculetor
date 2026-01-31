@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPA Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-calculator"></i>
+                <span>GPA Calculator</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" data-view="calculator"><i class="fas fa-calculator"></i> Calculator</a></li>
+                <li><a href="#" class="nav-link" data-view="history"><i class="fas fa-history"></i> History</a></li>
+                <li><a href="#" class="nav-link" data-view="gradescale"><i class="fas fa-list-ol"></i> Grade Scale</a></li>
+                <li><a href="#" class="nav-link" data-view="about"><i class="fas fa-info-circle"></i> About</a></li>
+            </ul>
+            <div class="theme-toggle">
+                <i class="fas fa-moon" id="theme-icon"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Calculator View -->
+        <section id="calculator-view" class="view active">
+            <div class="container">
+                <h1><i class="fas fa-calculator"></i> GPA Calculator</h1>
+                <p class="subtitle">Enter your course details to calculate your GPA</p>
+                
+                <div class="calculator-container">
+                    <!-- Course Input Section -->
+                    <div class="course-input-section">
+                        <div class="section-header">
+                            <h2>Courses</h2>
+                            <button class="btn btn-primary" id="add-course">
+                                <i class="fas fa-plus"></i> Add Course
+                            </button>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table class="course-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Course Name</th>
+                                        <th>Credit Hours</th>
+                                        <th>Grade</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="course-table-body">
+                                    <!-- Course rows will be dynamically added here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="button-group">
+                            <button class="btn btn-success" id="calculate-gpa">
+                                <i class="fas fa-calculator"></i> Calculate GPA
+                            </button>
+                            <button class="btn btn-secondary" id="reset-courses">
+                                <i class="fas fa-redo"></i> Reset All
+                            </button>
+                            <button class="btn btn-info" id="save-calculation">
+                                <i class="fas fa-save"></i> Save Calculation
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Results Section -->
+                    <div class="results-section">
+                        <div class="gpa-display">
+                            <h3>Your GPA</h3>
+                            <div class="gpa-value" id="gpa-value">0.00</div>
+                            <div class="gpa-classification" id="gpa-classification">Enter course data</div>
+                            
+                            <div class="gpa-details">
+                                <div class="detail-item">
+                                    <span>Total Credits:</span>
+                                    <span id="total-credits">0</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span>Total Points:</span>
+                                    <span id="total-points">0.00</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span>Courses:</span>
+                                    <span id="total-courses">0</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="semester-input">
+                            <label for="semester-name">Save as (optional):</label>
+                            <input type="text" id="semester-name" placeholder="e.g., Fall 2023 Semester">
+                            <small>Give this calculation a name to save in history</small>
+                        </div>
+                        
+                        <div class="quick-actions">
+                            <h4>Quick Actions</h4>
+                            <div class="action-buttons">
+                                <button class="btn-action" id="add-sample">
+                                    <i class="fas fa-vial"></i> Add Sample Data
+                                </button>
+                                <button class="btn-action" id="export-json">
+                                    <i class="fas fa-download"></i> Export JSON
+                                </button>
+                                <button class="btn-action" id="print-results">
+                                    <i class="fas fa-print"></i> Print Results
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History View -->
+        <section id="history-view" class="view">
+            <div class="container">
+                <h1><i class="fas fa-history"></i> Calculation History</h1>
+                <p class="subtitle">Your saved GPA calculations</p>
+                
+                <div class="history-container">
+                    <div class="history-controls">
+                        <button class="btn btn-danger" id="clear-history">
+                            <i class="fas fa-trash"></i> Clear All History
+                        </button>
+                        <button class="btn btn-secondary" id="export-history">
+                            <i class="fas fa-file-export"></i> Export History
+                        </button>
+                    </div>
+                    
+                    <div class="history-list" id="history-list">
+                        <!-- History items will be dynamically added here -->
+                        <div class="empty-history">
+                            <i class="fas fa-history fa-3x"></i>
+                            <h3>No Calculation History</h3>
+                            <p>Your saved calculations will appear here.</p>
+                            <p>Try calculating a GPA and saving it!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grade Scale View -->
+        <section id="gradescale-view" class="view">
+            <div class="container">
+                <h1><i class="fas fa-list-ol"></i> Grade Scale</h1>
+                <p class="subtitle">Grade point values used in calculations</p>
+                
+                <div class="grade-scale-container">
+                    <div class="grade-scale-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Grade</th>
+                                    <th>Points</th>
+                                    <th>Percentage Range</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody id="grade-scale-body">
+                                <!-- Grade scale rows will be dynamically added here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="calculation-info">
+                        <h3>How GPA is Calculated</h3>
+                        <div class="formula-box">
+                            <h4>GPA Formula</h4>
+                            <p class="formula">GPA = Σ(Credit Hours × Grade Points) ÷ Total Credit Hours</p>
+                            <div class="example">
+                                <h5>Example:</h5>
+                                <p>Course 1: 3 credits × A (4.0) = 12.0 points</p>
+                                <p>Course 2: 4 credits × B (3.0) = 12.0 points</p>
+                                <p>Total: 7 credits, 24.0 points</p>
+                                <p>GPA = 24.0 ÷ 7 = <strong>3.43</strong></p>
+                            </div>
+                        </div>
+                        
+                        <div class="gpa-classifications">
+                            <h4>GPA Classifications</h4>
+                            <ul>
+                                <li><span class="classification-dot" style="background-color: #2ecc71;"></span> 3.70 - 4.00: Excellent</li>
+                                <li><span class="classification-dot" style="background-color: #3498db;"></span> 3.00 - 3.69: Good</li>
+                                <li><span class="classification-dot" style="background-color: #f39c12;"></span> 2.00 - 2.99: Satisfactory</li>
+                                <li><span class="classification-dot" style="background-color: #e74c3c;"></span> 0.00 - 1.99: Needs Improvement</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About View -->
+        <section id="about-view" class="view">
+            <div class="container">
+                <h1><i class="fas fa-info-circle"></i> About GPA Calculator</h1>
+                
+                <div class="about-container">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h3>How to Use</h3>
+                        <ol>
+                            <li>Click "Add Course" to add a new course row</li>
+                            <li>Enter course name, credit hours, and select a grade</li>
+                            <li>Add all your courses for the semester</li>
+                            <li>Click "Calculate GPA" to see your result</li>
+                            <li>Optionally save the calculation with a name</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3>Data Storage</h3>
+                        <p>This calculator uses your browser's <strong>localStorage</strong> to save your calculation history.</p>
+                        <p>Your data is stored locally on your device and is not sent to any server.</p>
+                        <p>To clear your data, use the "Clear All History" button in the History section.</p>
+                    </div>
+                    
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Tips</h3>
+                        <ul>
+                            <li>Use the "Add Sample Data" button to see how it works</li>
+                            <li>You can save multiple calculations for different semesters</li>
+                            <li>Export your data as JSON for backup</li>
+                            <li>Toggle dark/light mode using the moon icon in the top right</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="features-section">
+                    <h2>Features</h2>
+                    <div class="features-grid">
+                        <div class="feature">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h4>Responsive Design</h4>
+                            <p>Works on all devices - desktop, tablet, and mobile</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-bolt"></i>
+                            <h4>Real-time Calculation</h4>
+                            <p>See your GPA update as you enter data</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-save"></i>
+                            <h4>Local Storage</h4>
+                            <p>Your data is saved in your browser</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-palette"></i>
+                            <h4>Dark/Light Mode</h4>
+                            <p>Toggle between themes for comfortable viewing</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <footer class="about-footer">
+                    <p>GPA Calculator &copy; 2023 | Created with HTML, CSS, and JavaScript</p>
+                    <p>Grade point values follow the standard 4.0 scale</p>
+                </footer>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span class="toast-message">Operation completed successfully!</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
